@@ -4,24 +4,42 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Esthetic Dental Clinic — Стоматология в Шымкенте до 23:00</title>
-  <meta name="description" content="Стоматология Esthetic Dental Clinic в Шымкенте (м-н Кайтпас-1, БЦ Ануш). Рейтинг 5.0 в 2ГИС. Принимаем ежедневно с 09:00 до 23:00. Быстрая запись через WhatsApp.">
+  <meta name="description" content="Стоматология Esthetic Dental Clinic в Шымкенте: БЦ «Ануш», мкр. Кайтпас-1. Приём ежедневно с 09:00 до 23:00. Рейтинг 5.0 в 2ГИС. Запись в WhatsApp и по телефону.">
   <style>
     :root {
-      --bg-page: #f7f9fa;
+      /* Warm porcelain & graphite neutral ramp */
+      --bg-page: #faf9f6;
       --bg-surface: #ffffff;
-      --bg-accent-soft: #f0fdfa;
-      --text-primary: #1e293b;
-      --text-secondary: #64748b;
-      --border-subtle: #e2e8f0;
-      --accent: #0f766e;
-      --accent-hover: #0d655e;
-      --star: #f59e0b;
-      --wa-green: #16a34a;
-      --wa-green-hover: #15803d;
-      --radius-lg: 16px;
-      --radius-md: 12px;
-      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
-      --shadow-bar: 0 -4px 20px rgba(15, 23, 42, 0.08);
+      --bg-recessed: #f3f1ec;
+      --bg-accent-soft: #eef6f4;
+
+      --text-primary: #1a1d1b;
+      --text-secondary: #525854;
+      --text-muted: #787f7a;
+
+      --border-hairline: rgba(26, 29, 27, 0.1);
+      --border-strong: rgba(26, 29, 27, 0.18);
+
+      /* Single restrained accent: deep emerald */
+      --accent: #135d4e;
+      --accent-hover: #0e473b;
+      --accent-border: rgba(19, 93, 78, 0.35);
+
+      /* Semantic */
+      --status-open: #1f7a5a;
+      --status-closed: #787f7a;
+      --rating-ink: #92560a;
+
+      /* Radii & Shadows */
+      --radius-panel: 16px;
+      --radius-card: 12px;
+      --radius-control: 8px;
+      --shadow-subtle: 0 1px 2px rgba(26, 29, 27, 0.04);
+      --shadow-bar: 0 -2px 12px rgba(26, 29, 27, 0.06);
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.2, 0, 0, 1);
+      --dur-fast: 150ms;
     }
 
     *,
@@ -37,47 +55,73 @@
 
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
-      background-color: var(--bg-page);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      font-weight: 400;
+      font-size: 16px;
+      line-height: 1.5;
       color: var(--text-primary);
-      line-height: 1.45;
+      background-color: var(--bg-page);
       -webkit-font-smoothing: antialiased;
     }
 
-    .app-shell {
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    a:focus-visible,
+    button:focus-visible,
+    input:focus-visible + .service-card-inner,
+    label:focus-within {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .container {
       width: 100%;
       max-width: 1040px;
       margin: 0 auto;
-      min-height: 100vh;
-      background-color: var(--bg-page);
+      padding: 0 16px;
     }
 
-    /* Шапка */
-    .header {
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background-color: rgba(250, 249, 246, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding: 12px 14px;
-      background-color: var(--bg-surface);
-      border-bottom: 1px solid var(--border-subtle);
-      position: sticky;
-      top: 0;
-      z-index: 30;
+      min-height: 64px;
+      padding: 12px 0;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       min-width: 0;
+      text-decoration: none;
+      color: inherit;
     }
 
     .brand-mark {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      background-color: var(--bg-accent-soft);
+      width: 36px;
+      height: 36px;
+      border-radius: var(--radius-control);
+      background-color: var(--bg-recessed);
+      border: 1px solid var(--border-hairline);
       color: var(--accent);
       display: flex;
       align-items: center;
@@ -92,228 +136,327 @@
     }
 
     .brand-name {
-      font-size: 15px;
-      font-weight: 700;
+      font-size: 14px;
+      font-weight: 600;
+      line-height: 1.25;
       color: var(--text-primary);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
-    .brand-city {
+    .brand-meta {
       font-size: 12px;
-      color: var(--text-secondary);
+      line-height: 1.3;
+      color: var(--text-muted);
     }
 
-    .status-pill {
-      display: inline-flex;
+    .header-actions {
+      display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 6px 10px;
-      border-radius: 999px;
-      background-color: var(--bg-accent-soft);
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 600;
-      white-space: nowrap;
+      gap: 16px;
       flex-shrink: 0;
     }
 
-    .status-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background-color: var(--wa-green);
+    .header-phone {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      text-decoration: none;
+      transition: color var(--dur-fast) var(--ease-out);
     }
 
-    .status-pill.is-closed {
-      background-color: #f1f5f9;
+    .header-phone:hover {
+      color: var(--accent);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: var(--radius-control);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      font-size: 12px;
+      font-weight: 500;
       color: var(--text-secondary);
+      white-space: nowrap;
     }
 
-    .status-pill.is-closed .status-dot {
-      background-color: var(--text-secondary);
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--status-open);
+      flex-shrink: 0;
     }
 
-    /* Основной контент */
-    .main {
-      padding: 14px 14px 110px;
+    .status-badge.is-closed .status-dot {
+      background-color: var(--status-closed);
+    }
+
+    /* Main Layout */
+    .main-content {
+      padding: 24px 0 96px;
       display: flex;
       flex-direction: column;
-      gap: 20px;
+      gap: 48px;
     }
 
     /* Hero */
-    .hero {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 18px 16px;
-      box-shadow: var(--shadow-sm);
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: stretch;
     }
 
-    .rating-badge {
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 16px;
+    }
+
+    .hero-meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    .rating-chip {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 5px 10px;
-      border-radius: 999px;
-      background-color: #fffbeb;
-      border: 1px solid #fde68a;
-      font-size: 13px;
       color: var(--text-primary);
-      margin-bottom: 12px;
+      font-weight: 500;
     }
 
-    .rating-star {
-      color: var(--star);
-      font-size: 14px;
-      line-height: 1;
+    .rating-chip svg {
+      color: var(--rating-ink);
+      flex-shrink: 0;
+    }
+
+    .meta-sep {
+      color: var(--border-strong);
     }
 
     .hero-title {
-      margin: 0 0 10px;
-      font-size: 23px;
-      line-height: 1.22;
-      font-weight: 800;
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.18;
+      font-weight: 600;
       letter-spacing: -0.02em;
       color: var(--text-primary);
     }
 
     .hero-subtitle {
-      margin: 0 0 18px;
-      font-size: 14px;
+      margin: 0;
+      font-size: 16px;
+      line-height: 1.55;
       color: var(--text-secondary);
-      max-width: 640px;
+      max-width: 520px;
     }
 
-    .hero-cta {
+    .hero-cta-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .btn-primary {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      width: 100%;
       min-height: 48px;
       padding: 12px 20px;
-      border-radius: var(--radius-md);
+      border-radius: var(--radius-control);
       background-color: var(--accent);
+      border: 1px solid var(--accent);
       color: #ffffff;
+      font-family: inherit;
       font-size: 15px;
-      font-weight: 600;
+      font-weight: 500;
       text-decoration: none;
-      transition: background-color 0.15s ease;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease-out), transform 100ms var(--ease-out);
     }
 
-    .hero-cta:hover,
-    .hero-cta:focus-visible {
+    .btn-primary:hover {
       background-color: var(--accent-hover);
+      border-color: var(--accent-hover);
     }
 
-    /* Преимущества */
-    .benefits {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
+    .btn-primary:active {
+      transform: scale(0.99);
     }
 
-    .benefit-card {
-      display: flex;
-      align-items: flex-start;
-      gap: 12px;
-      padding: 14px;
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-md);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .benefit-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background-color: var(--bg-accent-soft);
-      color: var(--accent);
-      display: flex;
+    .btn-secondary {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .benefit-icon--star {
-      background-color: #fffbeb;
-      color: var(--star);
-    }
-
-    .benefit-body {
-      min-width: 0;
-    }
-
-    .benefit-title {
-      margin: 0 0 3px;
-      font-size: 14px;
-      font-weight: 700;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 20px;
+      border-radius: var(--radius-control);
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-strong);
       color: var(--text-primary);
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
     }
 
-    .benefit-desc {
-      margin: 0;
+    .btn-secondary:hover {
+      background-color: var(--bg-recessed);
+    }
+
+    /* Hero Clinic Card (Moment 1) */
+    .clinic-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-panel);
+      padding: 20px;
+      box-shadow: var(--shadow-subtle);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .clinic-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .clinic-card-label {
       font-size: 13px;
+      font-weight: 500;
       color: var(--text-secondary);
     }
 
-    /* Фильтр услуг */
-    .services-section {
-      scroll-margin-top: 76px;
+    .clinic-card-rows {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
+    .clinic-row {
+      display: grid;
+      grid-template-columns: 20px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .clinic-row-icon {
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .clinic-row-title {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .clinic-row-sub {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .clinic-row-link {
+      color: var(--text-primary);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border-strong);
+      transition: color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+    }
+
+    .clinic-row-link:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    /* Section Headings */
     .section-head {
-      margin-bottom: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 20px;
     }
 
     .section-title {
-      margin: 0 0 4px;
-      font-size: 19px;
-      font-weight: 800;
-      letter-spacing: -0.01em;
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.25;
+      font-weight: 600;
+      letter-spacing: -0.015em;
       color: var(--text-primary);
     }
 
     .section-subtitle {
       margin: 0;
-      font-size: 13px;
+      font-size: 15px;
       color: var(--text-secondary);
     }
 
-    .services-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 10px;
+    /* Services Interactive Selector (Moment 2) */
+    .services-section {
+      scroll-margin-top: 80px;
     }
 
-    .service-card {
-      position: relative;
-      display: flex;
-      align-items: center;
+    .services-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: 1fr;
       gap: 12px;
+    }
+
+    .service-item {
+      position: relative;
+      display: grid;
+      grid-template-columns: 24px 1fr auto;
+      gap: 12px;
+      align-items: center;
       min-height: 64px;
-      padding: 14px;
+      padding: 16px;
       background-color: var(--bg-surface);
-      border: 1.5px solid var(--border-subtle);
-      border-radius: var(--radius-md);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-card);
       cursor: pointer;
       user-select: none;
       -webkit-tap-highlight-color: transparent;
-      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+      transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
     }
 
-    .service-card:hover {
-      border-color: #cbd5e1;
+    .service-item:hover {
+      border-color: var(--border-strong);
     }
 
-    .service-card.is-selected {
-      border-color: var(--accent);
+    .service-item.is-selected {
       background-color: var(--bg-accent-soft);
-      box-shadow: 0 0 0 1px var(--accent);
+      border-color: var(--accent-border);
     }
 
     .service-checkbox {
@@ -324,147 +467,282 @@
       pointer-events: none;
     }
 
-    .service-check {
-      width: 22px;
-      height: 22px;
+    .service-check-box {
+      width: 20px;
+      height: 20px;
       border-radius: 6px;
-      border: 2px solid #cbd5e1;
-      background-color: #ffffff;
+      border: 1.5px solid var(--border-strong);
+      background-color: var(--bg-surface);
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
       color: #ffffff;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
+      transition: background-color var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
     }
 
-    .service-card.is-selected .service-check {
+    .service-item.is-selected .service-check-box {
       background-color: var(--accent);
       border-color: var(--accent);
     }
 
-    .service-info {
-      flex: 1;
+    .service-body {
       min-width: 0;
     }
 
+    .service-title-row {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .service-index {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
     .service-name {
-      display: block;
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 500;
       color: var(--text-primary);
-      margin-bottom: 2px;
     }
 
     .service-desc {
       display: block;
-      font-size: 12.5px;
+      font-size: 13px;
       color: var(--text-secondary);
+      margin-top: 2px;
     }
 
-    .service-tag {
+    .service-price-note {
       font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
-      background-color: #f1f5f9;
-      padding: 5px 8px;
-      border-radius: 8px;
+      color: var(--text-muted);
       white-space: nowrap;
-      flex-shrink: 0;
     }
 
-    .service-card.is-selected .service-tag {
-      background-color: #ffffff;
+    .service-item.is-selected .service-price-note {
+      color: var(--accent);
+      font-weight: 500;
     }
 
-    /* Локация и контакты */
-    .location-card {
-      margin-top: 10px;
+    /* Request Summary Panel */
+    .request-panel {
       background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius-lg);
-      padding: 16px;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-panel);
+      padding: 20px;
+      box-shadow: var(--shadow-subtle);
       display: flex;
       flex-direction: column;
-      gap: 14px;
-      box-shadow: var(--shadow-sm);
+      gap: 16px;
     }
 
-    .location-row {
+    .request-panel-head {
       display: flex;
-      align-items: flex-start;
+      align-items: baseline;
+      justify-content: space-between;
       gap: 12px;
     }
 
-    .location-icon {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background-color: var(--bg-page);
-      color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .location-address,
-    .location-hours {
-      margin: 0 0 2px;
-      font-size: 14px;
+    .request-panel-title {
+      font-size: 15px;
       font-weight: 600;
       color: var(--text-primary);
     }
 
-    .location-area {
-      margin: 0;
+    .request-count {
       font-size: 13px;
       color: var(--text-secondary);
+    }
+
+    .request-preview {
+      padding: 12px 16px;
+      border-radius: var(--radius-card);
+      background-color: var(--bg-recessed);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-secondary);
+    }
+
+    .request-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .btn-reset {
+      align-self: flex-start;
+      padding: 4px 0;
+      border: none;
+      background: none;
+      font-family: inherit;
+      font-size: 13px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: color var(--dur-fast) var(--ease-out);
+    }
+
+    .btn-reset:hover {
+      color: var(--text-primary);
+    }
+
+    .btn-reset[hidden] {
+      display: none;
+    }
+
+    /* Trust / Why Choose Us */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1px solid var(--border-hairline);
+      border-bottom: 1px solid var(--border-hairline);
+      background-color: var(--bg-surface);
+      border-radius: var(--radius-panel);
+      border-left: 1px solid var(--border-hairline);
+      border-right: 1px solid var(--border-hairline);
+      overflow: hidden;
+    }
+
+    .trust-item {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-hairline);
+    }
+
+    .trust-item:last-child {
+      border-bottom: none;
+    }
+
+    .trust-num {
+      font-size: 12px;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .trust-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .trust-desc {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    /* Doctors / Team */
+    .doctors-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .doctor-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-panel);
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      box-shadow: var(--shadow-subtle);
+    }
+
+    .doctor-avatar {
+      width: 64px;
+      height: 64px;
+      border-radius: var(--radius-card);
+      background-color: var(--bg-recessed);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      color: var(--text-secondary);
+      font-size: 18px;
+      font-weight: 500;
+    }
+
+    .doctor-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .doctor-info {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .doctor-name {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 500;
+      color: var(--text-primary);
+    }
+
+    .doctor-role {
+      margin: 0;
+      font-size: 14px;
+      color: var(--text-secondary);
+    }
+
+    .doctor-exp {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Contacts & Location */
+    .location-panel {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-panel);
+      padding: 20px;
+      box-shadow: var(--shadow-subtle);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .location-details {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
     }
 
     .location-actions {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding-top: 4px;
-    }
-
-    .action-btn {
-      flex: 1 1 auto;
-      min-height: 42px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--border-subtle);
-      background-color: var(--bg-page);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      text-decoration: none;
-      text-align: center;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
+      flex-direction: column;
+      gap: 12px;
       justify-content: center;
-      transition: background-color 0.15s ease, border-color 0.15s ease;
     }
 
-    .action-btn:hover {
-      background-color: #eef2f6;
+    .location-sub-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
     }
 
-    .action-btn--primary {
-      background-color: var(--bg-accent-soft);
-      border-color: #99f6e4;
-      color: var(--accent);
+    /* Footer */
+    .site-footer {
+      padding: 24px 0 32px;
+      border-top: 1px solid var(--border-hairline);
+      font-size: 13px;
+      color: var(--text-muted);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .action-btn--primary:hover {
-      background-color: #ccfbf1;
-    }
-
-    /* Sticky-панель внизу */
-    .sticky-bar {
+    /* Mobile Sticky Bar */
+    .mobile-bar {
       position: fixed;
       left: 0;
       right: 0;
@@ -472,390 +750,597 @@
       z-index: 50;
       background-color: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
-      border-top: 1px solid var(--border-subtle);
+      border-top: 1px solid var(--border-hairline);
       box-shadow: var(--shadow-bar);
-      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
     }
 
-    .sticky-bar-inner {
-      width: 100%;
-      max-width: 992px;
+    .mobile-bar-inner {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 12px;
+      max-width: 1040px;
       margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
     }
 
-    .sticky-summary {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 2px;
-      min-width: 0;
-      flex-shrink: 1;
-    }
-
-    .sticky-label {
-      font-size: 11.5px;
-      line-height: 1.2;
-      color: var(--text-secondary);
-      white-space: nowrap;
-    }
-
-    .sticky-count {
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--text-primary);
-      line-height: 1.15;
-    }
-
-    .wa-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
+    .mobile-bar .btn-secondary {
       min-height: 44px;
-      padding: 10px 14px;
-      border-radius: var(--radius-md);
-      background-color: var(--wa-green);
-      color: #ffffff;
-      font-size: 13.5px;
-      line-height: 1.2;
-      font-weight: 700;
-      text-decoration: none;
-      white-space: nowrap;
-      flex-shrink: 0;
-      transition: background-color 0.15s ease, transform 0.1s ease;
+      padding: 8px 16px;
+      font-size: 14px;
     }
 
-    .wa-btn svg {
-      flex-shrink: 0;
+    .mobile-bar .btn-primary {
+      min-height: 44px;
+      padding: 8px 16px;
+      font-size: 14px;
     }
 
-    .wa-btn:hover,
-    .wa-btn:focus-visible {
-      background-color: var(--wa-green-hover);
-    }
-
-    .wa-btn:active {
-      transform: scale(0.98);
-    }
-
-    /* Десктоп и планшеты */
+    /* Desktop >= 768px */
     @media (min-width: 768px) {
-      .header {
-        padding: 16px 24px;
+      .container {
+        padding: 0 24px;
       }
 
-      .main {
-        padding: 28px 24px 116px;
-        gap: 28px;
+      .brand-name {
+        font-size: 16px;
       }
 
-      .hero {
-        padding: 32px 28px;
+      .header-phone {
+        display: inline-flex;
+      }
+
+      .main-content {
+        padding: 40px 0 64px;
+        gap: 64px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.25fr 0.95fr;
+        gap: 32px;
       }
 
       .hero-title {
-        font-size: 32px;
-        max-width: 680px;
+        font-size: 36px;
       }
 
-      .hero-subtitle {
-        font-size: 15.5px;
-      }
-
-      .hero-cta {
-        width: auto;
-        min-width: 220px;
-      }
-
-      .benefits {
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-      }
-
-      .services-list {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 14px;
-      }
-
-      .location-card {
-        padding: 22px 24px;
-      }
-
-      .sticky-bar {
-        padding: 12px 24px calc(12px + env(safe-area-inset-bottom));
-      }
-
-      .sticky-summary {
+      .hero-cta-row {
         flex-direction: row;
-        align-items: baseline;
+        align-items: center;
+      }
+
+      .clinic-card {
+        padding: 24px;
+      }
+
+      .section-title {
+        font-size: 26px;
+      }
+
+      .services-layout {
+        grid-template-columns: 1.4fr 1fr;
+        gap: 24px;
+      }
+
+      .request-panel {
+        position: sticky;
+        top: 88px;
+        padding: 24px;
+      }
+
+      .trust-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .trust-item {
+        padding: 24px;
+      }
+
+      .trust-item:nth-child(odd) {
+        border-right: 1px solid var(--border-hairline);
+      }
+
+      .trust-item:nth-child(3) {
+        border-bottom: none;
+      }
+
+      .doctors-grid {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+
+      .doctor-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 24px;
+      }
+
+      .location-panel {
+        grid-template-columns: 1.2fr 1fr;
+        padding: 28px;
+        gap: 32px;
+      }
+
+      .location-sub-actions {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .site-footer {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .mobile-bar {
+        display: none;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 479px) {
+      .brand-mark {
+        display: none;
+      }
+
+      .status-badge {
+        padding: 4px 8px;
+        gap: 6px;
+      }
+    }
+
+    @media (max-width: 359px) {
+      .mobile-bar {
+        padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      }
+
+      .mobile-bar-inner {
         gap: 8px;
       }
 
-      .sticky-label {
-        font-size: 14px;
-      }
-
-      .sticky-count {
-        font-size: 18px;
-      }
-
-      .wa-btn {
-        min-height: 46px;
-        padding: 11px 20px;
-        font-size: 14.5px;
-      }
-    }
-
-    /* Узкие экраны (< 360px) */
-    @media (max-width: 359px) {
-      .sticky-label {
-        font-size: 11px;
-      }
-
-      .wa-btn {
-        padding: 9px 11px;
-        font-size: 12.5px;
-        gap: 6px;
-      }
-
-      .hero-title {
-        font-size: 21px;
+      .mobile-bar .btn-secondary,
+      .mobile-bar .btn-primary {
+        padding: 8px 12px;
+        font-size: 13px;
       }
     }
   </style>
 </head>
 <body>
-  <div class="app-shell">
-    <!-- Шапка -->
-    <header class="header">
-      <div class="brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M7 3C4.5 3 3 5.2 3 8c0 2.5 1.2 4.3 2 6.5.7 2 1 5.5 2.5 5.5 1.2 0 1.7-2.2 2.5-4 .5-1.1 1-1.5 2-1.5s1.5.4 2 1.5c.8 1.8 1.3 4 2.5 4 1.5 0 1.8-3.5 2.5-5.5.8-2.2 2-4 2-6.5 0-2.8-1.5-5-4-5-1.8 0-3 .9-5 .9S8.8 3 7 3z"/>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <span class="brand-name">Esthetic Dental Clinic</span>
-          <span class="brand-city">Стоматология · Шымкент</span>
-        </div>
-      </div>
-      <div class="status-pill" id="schedule-pill">
-        <span class="status-dot" aria-hidden="true"></span>
-        <span id="schedule-text">До 23:00</span>
-      </div>
-    </header>
-
-    <main class="main">
-      <!-- Hero-блок -->
-      <section class="hero" aria-labelledby="hero-title">
-        <div class="rating-badge">
-          <span class="rating-star" aria-hidden="true">★</span>
-          <span><strong>5.0</strong> · 19 оценок в 2ГИС</span>
-        </div>
-
-        <h1 class="hero-title" id="hero-title">
-          Бережная стоматология — принимаем ежедневно до&nbsp;23:00
-        </h1>
-
-        <p class="hero-subtitle">
-          БЦ «Ануш», м-н Кайтпас-1. Выберите нужные услуги ниже и сразу узнайте стоимость в WhatsApp без долгих звонков.
-        </p>
-
-        <a href="#services" class="hero-cta">
-          Выбрать услуги
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M12 5v14M19 12l-7 7-7-7"/>
-          </svg>
+  <!-- Шапка -->
+  <header class="site-header">
+    <div class="container">
+      <div class="header-inner">
+        <a href="#" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M7 3C4.5 3 3 5.2 3 8c0 2.5 1.2 4.3 2 6.5.7 2 1 5.5 2.5 5.5 1.2 0 1.7-2.2 2.5-4 .5-1.1 1-1.5 2-1.5s1.5.4 2 1.5c.8 1.8 1.3 4 2.5 4 1.5 0 1.8-3.5 2.5-5.5.8-2.2 2-4 2-6.5 0-2.8-1.5-5-4-5-1.8 0-3 .9-5 .9S8.8 3 7 3z"/>
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name" id="header-clinic-name">Esthetic Dental Clinic</span>
+            <span class="brand-meta" id="header-city">Шымкент, мкр. Кайтпас-1</span>
+          </span>
         </a>
+
+        <div class="header-actions">
+          <a href="tel:+77003085481" class="header-phone tabular" id="header-phone-link">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span id="header-phone-text">+7-700-308-54-81</span>
+          </a>
+
+          <div class="status-badge" id="status-badge">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="tabular" id="status-text">Открыто · до 23:00</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="main-content">
+      <!-- Hero -->
+      <section class="hero-grid" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <div class="hero-meta-row">
+            <span class="rating-chip tabular">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+              </svg>
+              <span id="hero-rating">5.0 в 2ГИС (19 оценок)</span>
+            </span>
+            <span class="meta-sep" aria-hidden="true">/</span>
+            <span class="tabular" id="hero-hours">Ежедневно 09:00–23:00</span>
+          </div>
+
+          <h1 class="hero-title" id="hero-title">
+            Стоматология в Шымкенте с приёмом до 23:00
+          </h1>
+
+          <p class="hero-subtitle" id="hero-subtitle">
+            Спокойное лечение без боли и очередей в БЦ «Ануш». Выберите нужные процедуры ниже — заявка сразу откроется в WhatsApp с точным списком услуг.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#services" class="btn-primary">
+              Выбрать услуги и записаться
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+              </svg>
+            </a>
+            <a href="tel:+77003085481" class="btn-secondary tabular" id="hero-phone-btn">
+              Позвонить: +7-700-308-54-81
+            </a>
+          </div>
+        </div>
+
+        <aside class="clinic-card" aria-label="Данные клиники">
+          <div class="clinic-card-head">
+            <span class="clinic-card-label">Информация о приёме</span>
+            <span class="mono" style="font-size: 12px; color: var(--text-muted);" id="card-schedule-short">09:00–23:00</span>
+          </div>
+
+          <div class="clinic-card-rows">
+            <div class="clinic-row">
+              <span class="clinic-row-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </span>
+              <div>
+                <div class="clinic-row-title" id="card-address">БЦ «Ануш», пр. Нурсултана Назарбаева, 581/1, 1 этаж</div>
+                <div class="clinic-row-sub" id="card-district">мкр. Кайтпас-1, Шымкент</div>
+              </div>
+            </div>
+
+            <div class="clinic-row">
+              <span class="clinic-row-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 7v5l3 2"/>
+                </svg>
+              </span>
+              <div>
+                <div class="clinic-row-title tabular" id="card-hours">Ежедневно, 09:00 – 23:00</div>
+                <div class="clinic-row-sub">Удобно прийти после работы и в выходные</div>
+              </div>
+            </div>
+
+            <div class="clinic-row">
+              <span class="clinic-row-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </span>
+              <div>
+                <div class="clinic-row-title">
+                  <a href="tel:+77003085481" class="clinic-row-link tabular" id="card-phone-link">+7-700-308-54-81</a>
+                </div>
+                <div class="clinic-row-sub">Запись по телефону и в WhatsApp</div>
+              </div>
+            </div>
+          </div>
+        </aside>
       </section>
 
-      <!-- Преимущества -->
-      <section class="benefits" aria-label="Преимущества клиники">
-        <div class="benefit-card">
-          <div class="benefit-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="9"/>
-              <path d="M12 7v5l3 2"/>
-            </svg>
-          </div>
-          <div class="benefit-body">
-            <h2 class="benefit-title">Вечерний приём с 09:00 до 23:00</h2>
-            <p class="benefit-desc">Удобно прийти после работы или в выходные без очередей.</p>
-          </div>
-        </div>
-
-        <div class="benefit-card">
-          <div class="benefit-icon benefit-icon--star" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-            </svg>
-          </div>
-          <div class="benefit-body">
-            <h2 class="benefit-title">Рейтинг 5.0 в 2ГИС</h2>
-            <p class="benefit-desc">19 честных отзывов и высокий уровень доверия пациентов.</p>
-          </div>
-        </div>
-
-        <div class="benefit-card">
-          <div class="benefit-icon" aria-hidden="true">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-            </svg>
-          </div>
-          <div class="benefit-body">
-            <h2 class="benefit-title">Быстрая запись без лишней переписки</h2>
-            <p class="benefit-desc">Отметьте услуги за 10 секунд — готовое сообщение откроется в WhatsApp.</p>
-          </div>
-        </div>
-      </section>
-
-      <!-- Фильтр услуг -->
+      <!-- Выбор услуг -->
       <section class="services-section" id="services" aria-labelledby="services-title">
         <div class="section-head">
           <h2 class="section-title" id="services-title">Выберите нужные услуги</h2>
-          <p class="section-subtitle">Отметьте одну или несколько позиций для расчёта</p>
+          <p class="section-subtitle">Отметьте одну или несколько процедур — список подставится в сообщение для администратора</p>
         </div>
 
-        <div class="services-list" id="services-list" role="group" aria-label="Список стоматологических услуг">
-          <!-- Карточки рендерятся через JS -->
+        <div class="services-layout">
+          <div class="services-grid" id="services-list" role="group" aria-label="Стоматологические услуги">
+            <!-- Рендерится через JS -->
+          </div>
+
+          <aside class="request-panel" aria-label="Сформированная заявка">
+            <div class="request-panel-head">
+              <span class="request-panel-title">Ваша заявка в WhatsApp</span>
+              <span class="request-count tabular" id="panel-selected-count">Выбрано: 0</span>
+            </div>
+
+            <div class="request-preview" id="request-preview">
+              Здравствуйте! Хочу узнать стоимость и ближайшее свободное время в Esthetic Dental Clinic
+            </div>
+
+            <div class="request-actions">
+              <a
+                href="https://wa.me/77003085481"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary"
+                id="panel-whatsapp-btn"
+              >
+                Отправить в WhatsApp
+              </a>
+              <button type="button" class="btn-reset" id="reset-services-btn" hidden>
+                Сбросить выбор
+              </button>
+            </div>
+          </aside>
         </div>
       </section>
 
-      <!-- Адрес и контакты -->
-      <section class="location-section" aria-labelledby="location-title">
-        <h2 class="section-title" id="location-title">Как нас найти</h2>
+      <!-- Почему выбирают нас -->
+      <section aria-labelledby="trust-title">
+        <div class="section-head">
+          <h2 class="section-title" id="trust-title">Почему выбирают нас</h2>
+          <p class="section-subtitle">Условия приёма, на которые ориентируются пациенты</p>
+        </div>
 
-        <div class="location-card">
-          <div class="location-row">
-            <div class="location-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                <circle cx="12" cy="10" r="3"/>
-              </svg>
-            </div>
-            <div>
-              <p class="location-address" id="clinic-address">БЦ Ануш, проспект Нурсултана Назарбаева, 581/1, 1 этаж</p>
-              <p class="location-area">м-н Кайтпас-1, Каратауский район, Шымкент</p>
-            </div>
-          </div>
+        <div class="trust-grid" id="trust-grid">
+          <!-- Рендерится через JS -->
+        </div>
+      </section>
 
-          <div class="location-row">
-            <div class="location-icon" aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="9"/>
-                <path d="M12 7v5l3 2"/>
-              </svg>
+      <!-- Команда / Врачи -->
+      <section aria-labelledby="doctors-title">
+        <div class="section-head">
+          <h2 class="section-title" id="doctors-title">Команда клиники</h2>
+          <p class="section-subtitle">Врачи ведут приём по предварительной записи и в вечерние часы</p>
+        </div>
+
+        <div class="doctors-grid" id="doctors-grid">
+          <!-- Рендерится через JS -->
+        </div>
+      </section>
+
+      <!-- Контакты и локация -->
+      <section id="contacts" aria-labelledby="contacts-title">
+        <div class="section-head">
+          <h2 class="section-title" id="contacts-title">Контакты и адрес</h2>
+          <p class="section-subtitle">Принимаем каждый день без перерывов и выходных</p>
+        </div>
+
+        <div class="location-panel">
+          <div class="location-details">
+            <div class="clinic-row">
+              <span class="clinic-row-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                  <circle cx="12" cy="10" r="3"/>
+                </svg>
+              </span>
+              <div>
+                <div class="clinic-row-title" id="contacts-address">БЦ «Ануш», проспект Нурсултана Назарбаева, 581/1, 1 этаж</div>
+                <div class="clinic-row-sub" id="contacts-city">мкр. Кайтпас-1, Шымкент</div>
+              </div>
             </div>
-            <div>
-              <p class="location-hours">Ежедневно: <strong>09:00 – 23:00</strong></p>
-              <p class="location-area">Без перерывов и выходных</p>
+
+            <div class="clinic-row">
+              <span class="clinic-row-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9"/>
+                  <path d="M12 7v5l3 2"/>
+                </svg>
+              </span>
+              <div>
+                <div class="clinic-row-title tabular" id="contacts-hours">Ежедневно с 09:00 до 23:00</div>
+                <div class="clinic-row-sub">Вечерний приём без доплат</div>
+              </div>
+            </div>
+
+            <div class="clinic-row">
+              <span class="clinic-row-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                </svg>
+              </span>
+              <div>
+                <div class="clinic-row-title">
+                  <a href="tel:+77003085481" class="clinic-row-link tabular" id="contacts-phone-link">+7-700-308-54-81</a>
+                </div>
+                <div class="clinic-row-sub">Администратор клиники</div>
+              </div>
             </div>
           </div>
 
           <div class="location-actions">
             <a
-              class="action-btn action-btn--primary"
-              id="gis-link"
-              href="https://2gis.kz/shymkent/search/Esthetic%20Dental%20Clinic%20%D0%9D%D1%83%D1%80%D1%81%D1%83%D0%BB%D1%82%D0%B0%D0%BD%D0%B0%20%D0%9D%D0%B0%D0%B7%D0%B0%D1%80%D0%B1%D0%B0%D0%B5%D0%B2%D0%B0%20581%2F1"
+              href="https://wa.me/77003085481"
               target="_blank"
               rel="noopener noreferrer"
+              class="btn-primary"
+              id="contacts-whatsapp-btn"
             >
-              Открыть в 2ГИС
+              Написать в WhatsApp
             </a>
-            <button type="button" class="action-btn" id="copy-address-btn">
-              Скопировать адрес
-            </button>
-            <a class="action-btn" id="call-link" href="tel:+77003085481">
-              Позвонить
-            </a>
+            <div class="location-sub-actions">
+              <a
+                href="https://2gis.kz/shymkent/search/Esthetic%20Dental%20Clinic%20%D0%9D%D1%83%D1%80%D1%81%D1%83%D0%BB%D1%82%D0%B0%D0%BD%D0%B0%20%D0%9D%D0%B0%D0%B7%D0%B0%D1%80%D0%B1%D0%B0%D0%B5%D0%B2%D0%B0%20581%2F1"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-secondary"
+                id="contacts-gis-btn"
+              >
+                Открыть маршрут в 2ГИС
+              </a>
+              <button type="button" class="btn-secondary" id="copy-address-btn">
+                Скопировать адрес
+              </button>
+            </div>
           </div>
         </div>
       </section>
-    </main>
-  </div>
 
-  <!-- Фиксированная нижняя панель -->
-  <div class="sticky-bar" role="region" aria-label="Быстрая запись в WhatsApp">
-    <div class="sticky-bar-inner">
-      <div class="sticky-summary">
-        <span class="sticky-label">Выбрано услуг:</span>
-        <span class="sticky-count" id="selected-count">0</span>
-      </div>
+      <footer class="site-footer">
+        <span id="footer-clinic">Esthetic Dental Clinic · Шымкент</span>
+        <span class="tabular" id="footer-hours">Ежедневно, 09:00 – 23:00</span>
+      </footer>
+    </div>
+  </main>
+
+  <!-- Плавающая нижняя панель на мобильном -->
+  <div class="mobile-bar" role="region" aria-label="Быстрая связь с клиникой">
+    <div class="mobile-bar-inner">
+      <a href="tel:+77003085481" class="btn-secondary" id="mobile-call-btn">
+        Позвонить
+      </a>
       <a
         href="https://wa.me/77003085481"
         target="_blank"
         rel="noopener noreferrer"
-        class="wa-btn"
-        id="whatsapp-btn"
+        class="btn-primary"
+        id="mobile-whatsapp-btn"
       >
-        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-          <path d="M12.03 2C6.5 2 2 6.48 2 12c0 1.88.52 3.63 1.42 5.13L2 22l5.02-1.39A9.97 9.97 0 0 0 12.03 22C17.55 22 22 17.52 22 12S17.55 2 12.03 2zm5.84 14.23c-.24.68-1.41 1.3-1.95 1.38-.5.07-1.14.1-1.84-.12-.43-.14-.98-.32-1.69-.63-2.97-1.28-4.91-4.29-5.06-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.25.6.84 2.06.91 2.21.08.15.13.33.03.53-.1.2-.15.33-.3.5-.15.18-.32.4-.45.54-.15.15-.31.32-.13.62.18.3.79 1.3 1.7 2.11 1.17 1.04 2.15 1.36 2.45 1.51.3.15.48.13.66-.08.18-.2.76-.88.96-1.18.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.5.22.57.34.08.13.08.73-.16 1.41z"/>
-        </svg>
-        <span>Узнать цену и записаться</span>
+        <span id="mobile-wa-label">Записаться в WhatsApp</span>
       </a>
     </div>
   </div>
 
   <script>
     const CONFIG = {
-      whatsappPhone: '77003085481',
       clinicName: 'Esthetic Dental Clinic',
-      addressText: 'БЦ Ануш, проспект Нурсултана Назарбаева, 581/1, 1 этаж, м-н Кайтпас-1, Шымкент',
+      cityShort: 'Шымкент, мкр. Кайтпас-1',
+      addressFull: 'БЦ «Ануш», проспект Нурсултана Назарбаева, 581/1, 1 этаж',
+      districtFull: 'мкр. Кайтпас-1, Шымкент',
+      phoneDisplay: '+7-700-308-54-81',
+      phoneHref: 'tel:+77003085481',
+      whatsappPhone: '77003085481',
+      gisUrl: 'https://2gis.kz/shymkent/search/Esthetic%20Dental%20Clinic%20%D0%9D%D1%83%D1%80%D1%81%D1%83%D0%BB%D1%82%D0%B0%D0%BD%D0%B0%20%D0%9D%D0%B0%D0%B7%D0%B0%D1%80%D0%B1%D0%B0%D0%B5%D0%B2%D0%B0%20581%2F1',
+      ratingText: '5.0 в 2ГИС (19 оценок)',
       openHour: 9,
       closeHour: 23,
+      scheduleText: 'Ежедневно, 09:00 – 23:00',
       services: [
-        {
-          id: 'consultation',
-          name: 'Консультация и осмотр',
-          desc: 'Оценка состояния зубов и составление плана лечения'
-        },
-        {
-          id: 'hygiene',
-          name: 'Профгигиена',
-          desc: 'Снятие зубного камня, налёта и полировка эмали'
-        },
         {
           id: 'caries',
           name: 'Лечение кариеса',
-          desc: 'Бережное восстановление зуба под анестезией'
+          desc: 'Восстановление зуба под местной анестезией'
         },
         {
-          id: 'whitening',
-          name: 'Отбеливание',
-          desc: 'Безопасное осветление оттенка эмали'
-        },
-        {
-          id: 'extraction',
-          name: 'Удаление зуба',
-          desc: 'Аккуратно и без боли, включая зубы мудрости'
+          id: 'cleaning',
+          name: 'Профессиональная чистка',
+          desc: 'Снятие зубного камня, налёта и полировка'
         },
         {
           id: 'implantation',
           name: 'Имплантация',
-          desc: 'Восстановление утраченных зубов с гарантией'
+          desc: 'Восстановление утраченных зубов по плану врача'
+        },
+        {
+          id: 'crowns',
+          name: 'Коронки и цирконий',
+          desc: 'Эстетическое протезирование без металла'
+        },
+        {
+          id: 'braces',
+          name: 'Брекеты',
+          desc: 'Исправление прикуса и выравнивание зубного ряда'
+        },
+        {
+          id: 'whitening',
+          name: 'Отбеливание',
+          desc: 'Щадящее осветление эмали в клинике'
+        },
+        {
+          id: 'consultation',
+          name: 'Консультация и осмотр',
+          desc: 'Диагностика и составление плана лечения'
+        }
+      ],
+      benefits: [
+        {
+          title: 'Работаем до 23:00',
+          desc: 'Принимаем каждый день с 09:00 утра до позднего вечера — удобно после работы'
+        },
+        {
+          title: 'Бережное лечение без боли',
+          desc: 'Подбираем современную анестезию и спокойно объясняем каждый этап'
+        },
+        {
+          title: 'Прозрачный расчёт до начала',
+          desc: 'Врач озвучивает план лечения и стоимость процедур до старта работы'
+        },
+        {
+          title: 'Удобная локация',
+          desc: 'Первый этаж БЦ «Ануш» на проспекте Назарбаева в мкр. Кайтпас-1'
+        }
+      ],
+      // Замените photoUrl на путь к фото (например, 'img/doctor-1.jpg') и подставьте реальные данные врачей
+      doctors: [
+        {
+          name: 'Врач-стоматолог (терапевт)',
+          role: 'Лечение кариеса, реставрация и гигиена',
+          experience: 'Стаж уточняется',
+          initials: 'СТ',
+          photoUrl: ''
+        },
+        {
+          name: 'Врач-стоматолог (ортопед)',
+          role: 'Коронки, цирконий и протезирование',
+          experience: 'Стаж уточняется',
+          initials: 'СО',
+          photoUrl: ''
+        },
+        {
+          name: 'Врач-хирург, ортодонт',
+          role: 'Имплантация, удаление и брекеты',
+          experience: 'Стаж уточняется',
+          initials: 'ХИ',
+          photoUrl: ''
         }
       ]
     };
 
-    const servicesListEl = document.getElementById('services-list');
-    const selectedCountEl = document.getElementById('selected-count');
-    const whatsappBtnEl = document.getElementById('whatsapp-btn');
-    const copyAddressBtnEl = document.getElementById('copy-address-btn');
-    const schedulePillEl = document.getElementById('schedule-pill');
-    const scheduleTextEl = document.getElementById('schedule-text');
-
     const selectedIds = new Set();
+
+    const servicesListEl = document.getElementById('services-list');
+    const panelSelectedCountEl = document.getElementById('panel-selected-count');
+    const requestPreviewEl = document.getElementById('request-preview');
+    const panelWhatsappBtnEl = document.getElementById('panel-whatsapp-btn');
+    const contactsWhatsappBtnEl = document.getElementById('contacts-whatsapp-btn');
+    const mobileWhatsappBtnEl = document.getElementById('mobile-whatsapp-btn');
+    const mobileWaLabelEl = document.getElementById('mobile-wa-label');
+    const resetServicesBtnEl = document.getElementById('reset-services-btn');
+    const statusBadgeEl = document.getElementById('status-badge');
+    const statusTextEl = document.getElementById('status-text');
+    const copyAddressBtnEl = document.getElementById('copy-address-btn');
+
+    function applyConfig() {
+      document.getElementById('header-clinic-name').textContent = CONFIG.clinicName;
+      document.getElementById('header-city').textContent = CONFIG.cityShort;
+      document.getElementById('header-phone-text').textContent = CONFIG.phoneDisplay;
+      document.getElementById('header-phone-link').href = CONFIG.phoneHref;
+
+      document.getElementById('hero-rating').textContent = CONFIG.ratingText;
+      document.getElementById('hero-hours').textContent = CONFIG.scheduleText;
+      document.getElementById('hero-phone-btn').textContent = `Позвонить: ${CONFIG.phoneDisplay}`;
+      document.getElementById('hero-phone-btn').href = CONFIG.phoneHref;
+
+      document.getElementById('card-address').textContent = CONFIG.addressFull;
+      document.getElementById('card-district').textContent = CONFIG.districtFull;
+      document.getElementById('card-hours').textContent = CONFIG.scheduleText;
+      document.getElementById('card-phone-link').textContent = CONFIG.phoneDisplay;
+      document.getElementById('card-phone-link').href = CONFIG.phoneHref;
+
+      document.getElementById('contacts-address').textContent = CONFIG.addressFull;
+      document.getElementById('contacts-city').textContent = CONFIG.districtFull;
+      document.getElementById('contacts-hours').textContent = CONFIG.scheduleText;
+      document.getElementById('contacts-phone-link').textContent = CONFIG.phoneDisplay;
+      document.getElementById('contacts-phone-link').href = CONFIG.phoneHref;
+      document.getElementById('contacts-gis-btn').href = CONFIG.gisUrl;
+
+      document.getElementById('mobile-call-btn').href = CONFIG.phoneHref;
+      document.getElementById('footer-clinic').textContent = `${CONFIG.clinicName} · Шымкент`;
+      document.getElementById('footer-hours').textContent = CONFIG.scheduleText;
+    }
 
     function renderServices() {
       const fragment = document.createDocumentFragment();
 
-      CONFIG.services.forEach((service) => {
+      CONFIG.services.forEach((service, idx) => {
         const label = document.createElement('label');
-        label.className = 'service-card';
+        label.className = 'service-item';
         label.htmlFor = `service-${service.id}`;
 
         const checkbox = document.createElement('input');
@@ -872,40 +1357,50 @@
             selectedIds.delete(service.id);
             label.classList.remove('is-selected');
           }
-          updateStickyBar();
+          updateSelectionUI();
         });
 
         const checkBoxVisual = document.createElement('span');
-        checkBoxVisual.className = 'service-check';
+        checkBoxVisual.className = 'service-check-box';
         checkBoxVisual.setAttribute('aria-hidden', 'true');
         checkBoxVisual.innerHTML = `
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
             <polyline points="20 6 9 17 4 12"></polyline>
           </svg>
         `;
 
-        const info = document.createElement('span');
-        info.className = 'service-info';
+        const body = document.createElement('span');
+        body.className = 'service-body';
+
+        const titleRow = document.createElement('span');
+        titleRow.className = 'service-title-row';
+
+        const num = document.createElement('span');
+        num.className = 'service-index mono';
+        num.textContent = String(idx + 1).padStart(2, '0');
 
         const name = document.createElement('span');
         name.className = 'service-name';
         name.textContent = service.name;
 
+        titleRow.appendChild(num);
+        titleRow.appendChild(name);
+
         const desc = document.createElement('span');
         desc.className = 'service-desc';
         desc.textContent = service.desc;
 
-        info.appendChild(name);
-        info.appendChild(desc);
+        body.appendChild(titleRow);
+        body.appendChild(desc);
 
-        const tag = document.createElement('span');
-        tag.className = 'service-tag';
-        tag.textContent = 'уточнить цену';
+        const note = document.createElement('span');
+        note.className = 'service-price-note';
+        note.textContent = 'уточнить цену';
 
         label.appendChild(checkbox);
         label.appendChild(checkBoxVisual);
-        label.appendChild(info);
-        label.appendChild(tag);
+        label.appendChild(body);
+        label.appendChild(note);
 
         fragment.appendChild(label);
       });
@@ -913,21 +1408,121 @@
       servicesListEl.appendChild(fragment);
     }
 
-    function buildWhatsAppUrl() {
+    function renderBenefits() {
+      const trustGridEl = document.getElementById('trust-grid');
+      const fragment = document.createDocumentFragment();
+
+      CONFIG.benefits.forEach((item, idx) => {
+        const card = document.createElement('div');
+        card.className = 'trust-item';
+
+        const num = document.createElement('span');
+        num.className = 'trust-num mono';
+        num.textContent = String(idx + 1).padStart(2, '0');
+
+        const title = document.createElement('h3');
+        title.className = 'trust-title';
+        title.textContent = item.title;
+
+        const desc = document.createElement('p');
+        desc.className = 'trust-desc';
+        desc.textContent = item.desc;
+
+        card.appendChild(num);
+        card.appendChild(title);
+        card.appendChild(desc);
+        fragment.appendChild(card);
+      });
+
+      trustGridEl.appendChild(fragment);
+    }
+
+    function renderDoctors() {
+      const doctorsGridEl = document.getElementById('doctors-grid');
+      const fragment = document.createDocumentFragment();
+
+      CONFIG.doctors.forEach((doc) => {
+        const card = document.createElement('article');
+        card.className = 'doctor-card';
+
+        const avatar = document.createElement('div');
+        avatar.className = 'doctor-avatar';
+        if (doc.photoUrl) {
+          const img = document.createElement('img');
+          img.src = doc.photoUrl;
+          img.alt = doc.name;
+          avatar.appendChild(img);
+        } else {
+          avatar.textContent = doc.initials;
+        }
+
+        const info = document.createElement('div');
+        info.className = 'doctor-info';
+
+        const name = document.createElement('h3');
+        name.className = 'doctor-name';
+        name.textContent = doc.name;
+
+        const role = document.createElement('p');
+        role.className = 'doctor-role';
+        role.textContent = doc.role;
+
+        const exp = document.createElement('span');
+        exp.className = 'doctor-exp tabular';
+        exp.textContent = doc.experience;
+
+        info.appendChild(name);
+        info.appendChild(role);
+        info.appendChild(exp);
+
+        card.appendChild(avatar);
+        card.appendChild(info);
+        fragment.appendChild(card);
+      });
+
+      doctorsGridEl.appendChild(fragment);
+    }
+
+    function buildWhatsAppMessage() {
       const chosenNames = CONFIG.services
         .filter((s) => selectedIds.has(s.id))
         .map((s) => s.name);
 
-      const message = chosenNames.length > 0
-        ? `Здравствуйте! Хочу узнать стоимость и ближайшее свободное время в ${CONFIG.clinicName} на: ${chosenNames.join(', ')}`
-        : `Здравствуйте! Хочу узнать стоимость и ближайшее свободное время в ${CONFIG.clinicName}.`;
-
-      return `https://wa.me/${CONFIG.whatsappPhone}?text=${encodeURIComponent(message)}`;
+      if (chosenNames.length > 0) {
+        return `Здравствуйте! Хочу узнать стоимость и ближайшее свободное время в ${CONFIG.clinicName} на: ${chosenNames.join(', ')}`;
+      }
+      return `Здравствуйте! Хочу узнать стоимость и ближайшее свободное время в ${CONFIG.clinicName}`;
     }
 
-    function updateStickyBar() {
-      selectedCountEl.textContent = String(selectedIds.size);
-      whatsappBtnEl.href = buildWhatsAppUrl();
+    function updateSelectionUI() {
+      const count = selectedIds.size;
+      const message = buildWhatsAppMessage();
+      const waUrl = `https://wa.me/${CONFIG.whatsappPhone}?text=${encodeURIComponent(message)}`;
+
+      panelSelectedCountEl.textContent = `Выбрано: ${count}`;
+      requestPreviewEl.textContent = message;
+
+      panelWhatsappBtnEl.href = waUrl;
+      contactsWhatsappBtnEl.href = waUrl;
+      mobileWhatsappBtnEl.href = waUrl;
+
+      mobileWaLabelEl.textContent = count > 0
+        ? `Записаться в WhatsApp (${count})`
+        : 'Записаться в WhatsApp';
+
+      resetServicesBtnEl.hidden = count === 0;
+    }
+
+    function initResetButton() {
+      resetServicesBtnEl.addEventListener('click', () => {
+        selectedIds.clear();
+        const checkboxes = servicesListEl.querySelectorAll('.service-checkbox');
+        checkboxes.forEach((cb) => {
+          cb.checked = false;
+          cb.closest('.service-item')?.classList.remove('is-selected');
+        });
+        updateSelectionUI();
+      });
     }
 
     function updateScheduleStatus() {
@@ -936,21 +1531,19 @@
       const isOpen = hour >= CONFIG.openHour && hour < CONFIG.closeHour;
 
       if (isOpen) {
-        schedulePillEl.classList.remove('is-closed');
-        scheduleTextEl.textContent = 'Открыто до 23:00';
+        statusBadgeEl.classList.remove('is-closed');
+        statusTextEl.textContent = `Открыто · до ${CONFIG.closeHour}:00`;
       } else {
-        schedulePillEl.classList.add('is-closed');
-        scheduleTextEl.textContent = '09:00 – 23:00';
+        statusBadgeEl.classList.add('is-closed');
+        statusTextEl.textContent = `Закрыто · с ${String(CONFIG.openHour).padStart(2, '0')}:00`;
       }
     }
 
     function initCopyAddress() {
-      if (!copyAddressBtnEl) return;
-
       copyAddressBtnEl.addEventListener('click', async () => {
         const defaultLabel = 'Скопировать адрес';
         try {
-          await navigator.clipboard.writeText(CONFIG.addressText);
+          await navigator.clipboard.writeText(`${CONFIG.addressFull}, ${CONFIG.districtFull}`);
           copyAddressBtnEl.textContent = 'Адрес скопирован';
         } catch {
           copyAddressBtnEl.textContent = 'Скопируйте вручную';
@@ -961,8 +1554,12 @@
       });
     }
 
+    applyConfig();
     renderServices();
-    updateStickyBar();
+    renderBenefits();
+    renderDoctors();
+    updateSelectionUI();
+    initResetButton();
     updateScheduleStatus();
     initCopyAddress();
   </script>
